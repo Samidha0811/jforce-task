@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task List</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f5f7;
+            padding: 40px 20px;
+            font-family: Arial, sans-serif;
+        }
+        .list-container {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .list-container h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        .task-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .task-item:last-child {
+            border-bottom: none;
+        }
+        .task-details h5 {
+            color: #28a745;
+            margin-bottom: 5px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .task-details p {
+            margin-bottom: 2px;
+            font-size: 13px;
+            color: #555;
+        }
+        .task-details strong {
+            color: #222;
+        }
+        .view-details {
+            color: #28a745;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .view-details:hover {
+            text-decoration: underline;
+        }
+        .alert-success {
+            text-align: center;
+            border-radius: 4px;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+        .add-task-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #28a745;
+            text-decoration: none;
+        }
+        .add-task-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="list-container">
+        <h2>Task List</h2>
+        
+        <div th:if="${successMessage}" class="alert alert-success" role="alert" th:text="${successMessage}">
+        </div>
+
+        <a th:href="@{/tasks/new}" class="add-task-link">+ Add New Task</a>
+
+        <div th:if="${tasks.empty}">
+            <p class="text-center text-muted">No tasks available. Add a new task to get started.</p>
+        </div>
+
+        <div th:each="task : ${tasks}" class="task-item">
+            <div class="task-details">
+                <h5 th:text="${task.title}">Task Title</h5>
+                <p><strong>Assignee:</strong> <span th:text="${task.assignee}"></span></p>
+                <p><strong>Due Date:</strong> <span th:text="${task.dueDate}"></span></p>
+            </div>
+            <div>
+                <a th:href="@{/tasks/{id}(id=${task.id})}" class="view-details">View Details</a>
+                &nbsp;|&nbsp;
+                <a th:href="@{/tasks/delete/{id}(id=${task.id})}" class="text-danger text-decoration-none" style="font-size: 14px; font-weight: 500;" onclick="return confirm('Are you sure you want to delete this task?');">Delete</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
